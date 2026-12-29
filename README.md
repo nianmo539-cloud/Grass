@@ -5,7 +5,13 @@
 
 用一句话告诉 Grass 你想做什么。它能查找应用、查看选定显示器的画面，并在授权后操作键盘和鼠标。执行时可以补充要求，也可以按 **Esc** 停止。
 
-[中文宣传片](assets/Grass-1.0.mp4) · [光环动效](assets/halo.mp4) · [设置预览](assets/layout.png) · [使用说明](使用说明.txt)
+[下载 Windows 版](https://github.com/nianmo539-cloud/Grass/releases/latest) · [提建议](https://github.com/nianmo539-cloud/Grass/issues/new) · [中文宣传片](assets/Grass-1.0.mp4) · [光环动效](assets/halo.mp4) · [设置预览](assets/layout.png) · [使用说明](使用说明.txt)
+
+## 欢迎大家提建议！
+
+你最想让 Grass 帮你完成什么任务？哪一步用起来还不顺手？欢迎在 [GitHub Issues](https://github.com/nianmo539-cloud/Grass/issues) 分享想法、提出功能需求，或给已有的建议点个 👍。
+
+如果遇到问题，请告诉我们你说了什么、希望 Grass 怎么做，以及它实际做了什么。反馈会公开显示，请先隐去密钥、账号和截图中的私人信息。
 
 ## 第一次使用
 
