@@ -1,0 +1,24 @@
+﻿Grass 1.0.1 开发说明
+源码包提供 ui、engine（含已修改的上游 src）、测试与打包脚本。模型和运行时见配套免安装包。不要在运行中的程序目录编译。
+
+在源码根目录使用 PowerShell，先将免安装包的 Grass 文件夹完整复制到 dist\Grass（保留 runtime 和 models）。执行：
+.\ui\build.ps1 -OutDir .\dist\Grass -Test
+Copy-Item .\engine\* .\dist\Grass\engine -Recurse -Force
+$py = '.\dist\Grass\runtime\python.exe'
+& $py -I -B -X utf8 test_host.py
+& $py -I -B -X utf8 test_documents.py
+& $py -I -B -X utf8 test_integration.py
+$env:PYTHONPATH = "$pwd\dist\Grass\engine;$pwd\dist\Grass\engine\upstream\src"
+& $py -s -B -X utf8 test_media.py
+& $py -I -B -X utf8 release.py .\packages
+
+测试中的远端模型、桌面输入、屏幕及麦克风使用替身；语音推理用静音样本。ui\checks 的图是 WPF 内存渲染预览。release.py 使用新建目录，不覆盖现有版本。stage.py 仅用于原开发工作区从固定提交重新准备依赖，在本源码包中无需运行。可选的 smoke.cs 与 ui\Host.cs 一同编译，仅供开发验证私有管道，不属于发布程序。
+
+1.0 朗读测试：& $py -I -B -X utf8 test_voice.py。离线模型及 6 个试听 WAV 在配套包的 models\kokoro 中，重编译时请保留。测试用本机 CPU 合成语音，拦截播放输出，不访问扬声器或麦克风。
+
+新增验证：& $py -I -B -X utf8 test_upgrade.py；& $py -I -B -X utf8 test_office.py。前者拦截键盘、前台窗口、联网、Adobe 启动等边界，用合成 JPEG 测试系统 OCR（需有英文识别能力）。后者的两个第三方读取测试需要另有 openpyxl / python-pptx，否则跳过。Windows 需带 .NET Framework、WPF、WinMetadata。不要漏掉 Locator.exe，它只通过私有管道读取传入的屏幕帧和文字定位要求。当前版本并未验证具体游戏或 Adobe 实机创作结果。
+
+附加测试：test_local_setup.py 验证模拟分块续传、摘要不符与防止隐式下载；test_adobe.py 验证图层数据与脚本生成；test_integration.py 通过内存 HTTP 传输测试 OpenRouter 预设，不计费、不访问真实账户。
+宣传片源文件在 promo，音频为本地离线合成，指针及对话是示意，不是实机任务录屏。在源码根目录运行 promo/narrate.py，再运行 promo/build.ps1；后者需另外自备 imageio-ffmpeg 的 Windows 编码器放在 promo-deps/imageio_ffmpeg/binaries/ 下。
+
+1.0.1：ui/StartApps.cs 枚举本地 shell:AppsFolder，启动解析与前台核对由 engine/windows_apps.py 负责。test_apps.py 使用模拟应用、键鼠和视觉模型，覆盖搜索、拒绝、游戏绑定及切换窗口后重新看屏。
